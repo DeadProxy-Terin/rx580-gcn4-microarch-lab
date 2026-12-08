@@ -1,7 +1,7 @@
 # AMD Radeon RX 580 (GCN 4 / Polaris20 XTX) Micro-Architecture, Core Isolation & Overclocking Characterization
 
 **Target GPU:** AMD Radeon RX 580 8GB (`Polaris20 XTX` / `Ellesmere`, PCI `0x1002:0x67DF`, Rev `0xE7`, ISA `gfx803`, VBIOS `015.050.002.001.000000` / `113-1E366CU-S5S`)  
-**Host Platform:** Intel Core i7-4790 (Haswell), ~16 GiB DDR3-1600 (`GTT: 7958 MiB`), PCIe Link capped at `Gen2 x16` (`5.00 GT/s`)  
+**Host Platform:** Intel Core i7-4790 (Haswell), Gigabyte `GA-H81M-H` (Intel H81), 16 GiB DDR3-1600 (`GTT: 7958 MiB`), DeepCool GamerStorm `PF500X` (500W 80+ Bronze), PCIe Link capped at `Gen2 x16` (`5.00 GT/s`)  
 **Operating System:** Arch Linux (Kernel `7.3.7-arch1-1`, DRM `3.64.0`, `systemd-boot` Dual-UKI)  
 **OpenCL Stacks Evaluated:**
 - `AMD Accelerated Parallel Processing (3380.4 PAL,HSAIL)`
@@ -28,7 +28,7 @@ From `amdgpu_top -d` and OpenCL device telemetry, the physical execution hierarc
   - **16 KiB L1 Vector Cache** per CU.
 
 ### 1.2 Platform Constraints Identified at Baseline
-1. **Motherboard/BIOS PCIe Gen2 Cap & Lack of PCIe Atomics:** While the Intel Core i7-4790 CPU integrates a PCIe 3.0 controller, the host platform negotiates a maximum of **`Gen2 x16` (`5.00 GT/s`, ~8.0 GB/s raw / ~6.87 GB/s measured payload)**—consistent with an H81-class chipset limit, PCH routing, or BIOS link setting. Furthermore, the Haswell platform lacks **PCIe Atomics** required by `amdkfd` for `gfx803`, preventing ROCm/HSA compute and `HSA_CU_MASK` queue masking.
+1. **Motherboard/BIOS PCIe Gen2 Cap & Lack of PCIe Atomics:** While the Intel Core i7-4790 CPU integrates a PCIe 3.0 controller, the host platform negotiates a maximum of **`Gen2 x16` (`5.00 GT/s`, ~8.0 GB/s raw / ~6.87 GB/s measured payload)**—confirmed by the Gigabyte `GA-H81M-H` (Intel H81 chipset), whose x16 slot conforms to PCIe 2.0. Furthermore, the Haswell platform lacks **PCIe Atomics** required by `amdkfd` for `gfx803`, preventing ROCm/HSA compute and `HSA_CU_MASK` queue masking.
 2. **Disabled Resizable BAR:** `CPU-Visible VRAM` is constrained to a **`256 MiB` BAR aperture** (`170 MiB` consumed at desktop idle, leaving `~83 MiB` directly CPU-mappable); larger host-device transfers rely on GTT staging and SDMA over PCIe Gen2.
 3. **Aggressive Idle Power Management (DPM):** Under `Auto`, `MCLK` idles at `300 MHz` and `PCIe` drops to `Gen1` (`2.50 GT/s`), introducing measurable ramp-up lag on sub-5 ms micro-dispatches unless `Highest Clocks` is enforced.
 

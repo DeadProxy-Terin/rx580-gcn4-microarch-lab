@@ -50,7 +50,7 @@
 | Component | Details |
 | :--- | :--- |
 | **GPU** | AMD Radeon RX 580 8GB (`Polaris20 XTX` / `gfx803`, `4 SE × 1 SA × 9 CU = 36 CUs`, `2,304 SPs`, `2 MiB L2`, `256-bit GDDR5`) |
-| **Host System** | Intel Core i7-4790, ~16 GiB DDR3-1600, PCIe link capped at `Gen2 x16` (`5.00 GT/s`, no PCIe Atomics for `amdkfd`/ROCm), Resizable BAR disabled |
+| **Host System** | Intel Core i7-4790, Gigabyte `GA-H81M-H` (Intel H81, PCIe `Gen2 x16` / `5.00 GT/s` cap, no PCIe Atomics for `amdkfd`/ROCm), 16 GiB DDR3-1600, DeepCool GamerStorm `PF500X` 500W, Resizable BAR disabled |
 | **OS & Kernel** | Arch Linux (`7.3.7-arch1-1`, DRM `3.64.0`), `LACT` for P-state & DPM control |
 | **OpenCL Runtimes** | `AMD Accelerated Parallel Processing (3380.4 PAL,HSAIL)` and `Mesa Rusticl (26.3.1-arch1.3, ACO)` |
 
