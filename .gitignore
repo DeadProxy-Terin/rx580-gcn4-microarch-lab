@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.bin
+*.elf
+nir_rusticl.txt
+isa_rusticl_aco.txt
+.venv/

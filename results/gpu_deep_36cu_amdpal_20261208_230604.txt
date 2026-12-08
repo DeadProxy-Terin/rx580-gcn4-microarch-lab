@@ -1,0 +1,33 @@
+====================================================================
+GCN4 DEEP MICRO-ARCH BENCHMARK  |  36 CU (2304 Cores)
+====================================================================
+Device   : Ellesmere
+Platform : AMD Accelerated Parallel Processing (3380.4 (PAL,HSAIL))
+
+[1] PIPELINE ARITMETIKA: v_fma_f32 vs (a*b+c) vs v_mad_f32
+  fma(a,b,c) [v_fma_f32]       :  1681.6 GFLOPS ( 20.43 ms | 1.00x)
+  (a*b)+c    [default]         :  6618.2 GFLOPS (  5.19 ms | 3.94x)
+  (a*b)+c    [-cl-mad-enable]  :  6616.0 GFLOPS (  5.19 ms | 3.93x)
+  mad(a,b,c) [v_mad_f32]       :  6618.2 GFLOPS (  5.19 ms | 3.94x)
+
+[2] LDS BANK CONFLICTS (64 KiB LDS, 32 BANK x 4 BYTE)
+  Stride 0  (Broadcast (same addr)) :   0.34 ms | 196.18 G ops/s ( 1.00x)
+  Stride 1  (Conflict-Free (0-way)) :   0.34 ms | 196.18 G ops/s ( 1.00x)
+  Stride 2  (Stride 2             ) :   0.36 ms | 184.45 G ops/s ( 1.06x)
+  Stride 4  (Stride 4             ) :   0.39 ms | 173.97 G ops/s ( 1.13x)
+  Stride 8  (Stride 8             ) :   0.43 ms | 156.15 G ops/s ( 1.26x)
+  Stride 16 (Stride 16            ) :   0.71 ms |  93.96 G ops/s ( 2.09x)
+  Stride 32 (Full Bank-0 Conflict ) :   1.41 ms |  47.43 G ops/s ( 4.14x)
+
+[3] SCALAR UNIT (SALU) vs VECTOR UNIT (VALU) CO-ISSUE
+  VALU-Only (12 mad/iter)    :   4.21 ms
+  SALU-Only (11 ops/iter)    :   4.52 ms
+  VALU + SALU Gabungan       :   4.72 ms  (vs serial 8.73 ms)
+  Co-Issue Overlap           :  95.3% beban tambahan tersembunyi paralel
+
+[4] TEKANAN VGPR -> OCCUPANCY & LATENCY HIDING (1440 WG = 40 wave/CU)
+  Live Vars ~4   (Spill: 0 B  ) :  39.02 ms |  2418.4 M hops/s
+  Live Vars ~28  (Spill: 0 B  ) :  39.32 ms |  2400.3 M hops/s
+  Live Vars ~56  (Spill: 0 B  ) :  39.12 ms |  2412.4 M hops/s
+  Live Vars ~88  (Spill: 0 B  ) :  38.74 ms |  2436.2 M hops/s
+  Live Vars ~160 (Spill: 0 B  ) :  38.75 ms |  2435.5 M hops/s

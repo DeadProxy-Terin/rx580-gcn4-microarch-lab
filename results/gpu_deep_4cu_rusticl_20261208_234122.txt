@@ -1,0 +1,33 @@
+====================================================================
+GCN4 DEEP MICRO-ARCH BENCHMARK  |  4 CU (256 Cores)
+====================================================================
+Device   : AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.7-arch1-1)
+Platform : rusticl (26.3.1-arch1.3)
+
+[1] PIPELINE ARITMETIKA: v_fma_f32 vs (a*b+c) vs v_mad_f32
+  fma(a,b,c) [v_fma_f32]       :   173.1 GFLOPS (198.49 ms | 1.00x)
+  (a*b)+c    [default]         :   370.0 GFLOPS ( 92.86 ms | 2.14x)
+  (a*b)+c    [-cl-mad-enable]  :   351.8 GFLOPS ( 97.68 ms | 2.03x)
+  mad(a,b,c) [v_mad_f32]       :   378.2 GFLOPS ( 90.85 ms | 2.18x)
+
+[2] LDS BANK CONFLICTS (64 KiB LDS, 32 BANK x 4 BYTE)
+  Stride 0  (Broadcast (same addr)) :   2.76 ms |  24.29 G ops/s ( 1.00x)
+  Stride 1  (Conflict-Free (0-way)) :   2.76 ms |  24.29 G ops/s ( 1.00x)
+  Stride 2  (Stride 2             ) :   2.94 ms |  22.84 G ops/s ( 1.06x)
+  Stride 4  (Stride 4             ) :   3.12 ms |  21.54 G ops/s ( 1.13x)
+  Stride 8  (Stride 8             ) :   3.46 ms |  19.38 G ops/s ( 1.25x)
+  Stride 16 (Stride 16            ) :   5.74 ms |  11.68 G ops/s ( 2.08x)
+  Stride 32 (Full Bank-0 Conflict ) :  11.33 ms |   5.92 G ops/s ( 4.10x)
+
+[3] SCALAR UNIT (SALU) vs VECTOR UNIT (VALU) CO-ISSUE
+  VALU-Only (12 mad/iter)    :  67.75 ms
+  SALU-Only (11 ops/iter)    :  42.17 ms
+  VALU + SALU Gabungan       :  69.77 ms  (vs serial 109.91 ms)
+  Co-Issue Overlap           :  95.2% beban tambahan tersembunyi paralel
+
+[4] TEKANAN VGPR -> OCCUPANCY & LATENCY HIDING (160 WG = 40 wave/CU)
+  Live Vars ~4   (Spill: 0 B  ) :   5.06 ms |  2073.9 M hops/s
+  Live Vars ~28  (Spill: 0 B  ) :   5.06 ms |  2072.0 M hops/s
+  Live Vars ~56  (Spill: 0 B  ) :   5.06 ms |  2070.5 M hops/s
+  Live Vars ~88  (Spill: 0 B  ) :   5.07 ms |  2069.9 M hops/s
+  Live Vars ~160 (Spill: 160 B) :  12.36 ms |   848.2 M hops/s

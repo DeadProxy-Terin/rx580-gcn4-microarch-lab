@@ -1,0 +1,38 @@
+==================================================================
+GPU CORE BENCHMARK  |  36 CU (2304 Stream Processors)
+==================================================================
+Device      : Ellesmere
+Platform    : AMD Accelerated Parallel Processing (3380.4 (PAL,HSAIL))
+Active CU   : 36 CU (2304 cores)
+VRAM / LDS  : 8192 MiB / 64 KiB LDS
+Idle Clock  : SCLK 1430Mhz | MCLK 2250Mhz | 43.0 C | 60.7 W
+
+[1] RAW SCALING: COMPUTE vs VRAM vs PCIe
+  Peak FP32 Compute  :   1603.2 GFLOPS (21.43 ms)
+  VRAM Triad BW      :    232.5 GB/s   (0.87 ms)
+  PCIe Host -> GPU   :     6.64 GB/s   | GPU -> Host : 6.68 GB/s
+
+[2] SIFAT WAVEFRONT 64: BRANCH DIVERGENCE
+  Uniform Branch     :    0.63 ms  (1 cabang per wavefront)
+  Divergent Branch   :    1.25 ms  (genap/ganjil pecah dalam 1 wave)
+  Penalti Divergence :    2.00x lebih lambat
+
+[3] EFISIENSI UKURAN WORKGROUP (LOCKSTEP 64)
+  WG = 1             :   44.59 ms |    24.1 GFLOPS (  1.9%)
+  WG = 16            :    2.88 ms |   372.9 GFLOPS ( 28.8%)
+  WG = 32            :    1.51 ms |   710.0 GFLOPS ( 54.8%)
+  WG = 64            :    0.83 ms |  1295.5 GFLOPS (100.0%)
+  WG = 256           :    0.83 ms |  1295.8 GFLOPS (100.0%)
+
+[4] LATENCY HIDING (OCCUPANCY WAVEFRONT DI VRAM 16 MiB)
+     1 WG (   64 thr) :    0.44 ms |    148.4 M hops/s
+     4 WG (  256 thr) :    0.45 ms |    584.9 M hops/s
+   160 WG (10240 thr) :    4.31 ms |   2432.9 M hops/s
+  1440 WG (92160 thr) :   39.20 ms |   2407.7 M hops/s
+
+[5] TEBING CACHE (16 KiB L1/CU vs 2048 KiB L2 vs GDDR5)
+  8 KiB   (L1)       :    0.08 ms |  26058.1 M hops/s
+  32 KiB  (L2)       :    0.12 ms |  17269.0 M hops/s
+  512 KiB (L2)       :    0.19 ms |  11212.3 M hops/s
+  4 MiB   (VRAM)     :    0.47 ms |   4434.1 M hops/s
+  16 MiB  (VRAM)     :    0.87 ms |   2400.1 M hops/s
